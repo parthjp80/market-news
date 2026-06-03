@@ -1,0 +1,15 @@
+# docker-compose.yml  (market-news-only version)
+# Removed: TASTYTRADE_*, SCHWAB_* env vars
+
+services:
+  trading-reporter:
+    build: .
+    restart: "no"
+    environment:
+      - MASSIVE_API_KEY=${MASSIVE_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GMAIL_USER=${GMAIL_USER}
+      - GMAIL_APP_PASSWORD=${GMAIL_APP_PASSWORD}
+      - REPORT_TO=${REPORT_TO}
+      # NEW: free at financialmodelingprep.com
+      - FINNHUB_API_KEY=${FINNHUB_API_KEY}
